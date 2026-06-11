@@ -84,6 +84,9 @@ class ConfidenceRouter:
         #      action="escalate", priority="high",
         #      requires_human=True, reason="Low confidence — escalating"
 
+        confidence = max(0.0, min(1.0, float(confidence)))
+        action_type = action_type.strip().lower()
+
         if action_type in HIGH_RISK_ACTIONS:
             return RoutingDecision(
                 action="escalate",
